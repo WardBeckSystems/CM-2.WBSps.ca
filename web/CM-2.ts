@@ -1,10 +1,14 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
-/** CM-2 NOTES: up to five voice lines over a keyboard */
+/**
+ * CM-2 NOTES: max. five voice lines over a keyboard.
+ *
+ * Why: one module, one repo (CM = Computer Module, software only). Used by: Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repo is mounted as `CM-2.WBSps.ca/`.
+ */
 import type { Win } from '../../web/engine';
 import { VOICES, noteName } from '../../web/glide';
 import { Z, LABEL, type G } from '../../web/kit';
 
-/** The voice lines over a keyboard, MIDI 28 (E1) … 100 (E7) across */
+/** Draws the voice lines over a keyboard, MIDI 28 (E1) … 100 (E7) across. Why: the history of CM-2. */
 export function drawNotes(g: G, rows: Win[]): void {
   const { ctx, w, h } = g;
   const top = 14, kw = w / (Z.hi - Z.lo);
@@ -14,12 +18,12 @@ export function drawNotes(g: G, rows: Win[]): void {
     ctx.fillStyle = black ? '#111' : '#e8e4d8';
     ctx.fillRect(x(m - 0.5), 0, kw - 0.4, black ? 8 : 12);
     if (m % 12 === 0) { ctx.fillStyle = g.dim; ctx.fillRect(x(m) - 0.5, top, 1, h - top); }
-    // zoomed in far enough, every key carries its name
+    // When the zoom is large enough, each key shows its name.
     if (kw >= 16 && !black) { ctx.fillStyle = g.ink; ctx.font = LABEL; ctx.textAlign = 'center'; ctx.fillText(noteName(m), x(m), top + 9); }
   }
   ctx.lineWidth = 4; ctx.lineCap = 'round';
   for (let v = 0; v < VOICES; v++) {
-    ctx.strokeStyle = v % 2 ? g.mark2 : g.mark; // neighbouring lines told apart: ink, red, ink…
+    ctx.strokeStyle = v % 2 ? g.mark2 : g.mark; // Lines next to each other have different colours: ink, red, ink …
     ctx.beginPath();
     let pen = false, prev = NaN;
     rows.forEach((r, k) => {
