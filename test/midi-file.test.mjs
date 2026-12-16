@@ -41,13 +41,19 @@ test('silence gives no file', () => {
 });
 
 test('each voice is a track; the file starts at the first note; the notes keep their time at each tempo', () => {
-  const rows = [win(1, [N]), win(1.1, [40, 64]), win(1.2, [40, 64]), win(1.3, [43, 64]), win(1.4, [N, 64])];
+  const rows = [win(1, [N]), win(1.1, [40, 64]), win(1.2, [40, 64]), win(1.3, [43, 64]), win(1.4, [43, 64]), win(1.5, [N, 64])];
   for (const bpm of [0, 97.3, 185]) {
     const f = read(notesToMidi(rows, bpm));
     assert.equal(f.format, 1);
     assert.equal(f.us, Math.round(60e6 / (bpm || 120)));
-    assert.deepEqual(f.tracks, [[], [[0, 40, 0, 0.2], [0, 43, 0.2, 0.3]], [[1, 64, 0, 0.4]]]);
+    assert.deepEqual(f.tracks, [[], [[0, 40, 0, 0.2], [0, 43, 0.2, 0.4]], [[1, 64, 0, 0.5]]]);
   }
+});
+
+test('a note of one window is left out, unless there is nothing else', () => {
+  const f = read(notesToMidi([win(1, [60]), win(1.1, [60]), win(1.2, [62]), win(1.3, [64]), win(1.4, [64])], 120));
+  assert.deepEqual(f.tracks[1], [[0, 60, 0, 0.2], [0, 64, 0.3, 0.5]]);
+  assert.deepEqual(read(notesToMidi([win(1, [60])], 120)).tracks[1], [[0, 60, 0, 0.1]]);
 });
 
 test('a restart of the analysis ends the notes and leaves no gap', () => {

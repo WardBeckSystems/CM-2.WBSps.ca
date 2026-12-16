@@ -40,16 +40,20 @@ export const hasNotes = (rows: readonly Win[]): boolean => rows.some((r) => r.vo
  * A note is as long as its line stays on one key. `bpm` sets the tempo and the bars only: the notes keep their time.
  * Where the analysis stopped (the rack was off the screen, and the engine's clock started again), the notes end and the
  * file goes on without the gap.
+ *
+ * A note of one window (0.1 s) is left out: it is a neighbour key that the analysis hears for a moment where a chord
+ * changes, not a note that was played. `all` keeps them; it is used when the history has no longer note.
  */
-export function notesToMidi(rows: readonly Win[], bpm: number): Uint8Array<ArrayBuffer> | null {
+export function notesToMidi(rows: readonly Win[], bpm: number, all = false): Uint8Array<ArrayBuffer> | null {
   const from = rows.findIndex((r) => hasNotes([r]));
   if (from < 0) return null;
   const tempo = bpm > 0 ? bpm : BPM;
   const tick = (s: number) => Math.round((s * tempo * PPQ) / 60);
-  const lines = Array.from(rows[from]!.voices, () => ({ on: -1, events: [] as { at: number; bytes: number[] }[] }));
+  const lines = Array.from(rows[from]!.voices, () => ({ on: -1, since: 0, events: [] as { at: number; bytes: number[] }[] }));
   const end = (v: number, at: number) => {
     const l = lines[v]!;
-    if (l.on >= 0) l.events.push({ at, bytes: [0x80 | v, l.on, 0] });
+    if (l.on >= 0 && !all && at - l.since < tick(STEP_S * 1.5)) l.events.pop(); // too short: take its start back
+    else if (l.on >= 0) l.events.push({ at, bytes: [0x80 | v, l.on, 0] });
     l.on = -1;
   };
   let s = 0;
@@ -64,10 +68,11 @@ export function notesToMidi(rows: readonly Win[], bpm: number): Uint8Array<Array
       const m = isNaN(r.voices[v]!) ? -1 : Math.round(r.voices[v]!);
       if (m === l.on) return;
       end(v, tick(s));
-      if (m >= 0) { l.events.push({ at: tick(s), bytes: [0x90 | v, m, velocity(r.rms)] }); l.on = m; }
+      if (m >= 0) { l.events.push({ at: tick(s), bytes: [0x90 | v, m, velocity(r.rms)] }); l.on = m; l.since = tick(s); }
     });
   }
   lines.forEach((_, v) => end(v, tick(s + STEP_S)));
+  if (!all && lines.every((l) => !l.events.length)) return notesToMidi(rows, bpm, true);
   const tracks = [
     track('CM-2 NOTES', [{ at: 0, bytes: [0xff, 0x51, 3, ...be(Math.round(60e6 / tempo), 3)] }, { at: 0, bytes: [0xff, 0x58, 4, 4, 2, 24, 8] }]),
     ...lines.flatMap((l, v) => (l.events.length ? [track(`VOICE ${v + 1}`, l.events)] : [])),

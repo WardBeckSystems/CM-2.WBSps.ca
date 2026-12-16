@@ -7,6 +7,7 @@ MIDI File, format 1: the tempo that CM-3 found (120 BPM when it found none), the
 
 - The file starts at the first note. The key is off until a note sounds.
 - A note is as long as its line stays on one key, in steps of 0.1 s. The same note played again with no gap is one long note.
+- A note of one step (0.1 s) is left out: at a chord change the analysis hears a neighbour key for a moment.
 - The velocity is the level of the whole sound, the same for all voices: the analysis has no level for each voice.
 - The history grows only while the module is on the screen. The file has no gap for the time it was off.
 
