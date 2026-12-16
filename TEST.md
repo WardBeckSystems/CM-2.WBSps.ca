@@ -1,6 +1,6 @@
 # Test: CM-2 NOTES
 
-This module has no test of its own. It is drawn by the SCANALYZERS rack, and the rack's test checks it.
+This module has no test of its own. It is drawn by the SCANALYZERS bucket, and the bucket's test checks it.
 
 ## Automated test
 
