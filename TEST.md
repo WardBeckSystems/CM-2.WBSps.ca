@@ -1,8 +1,17 @@
 # Test: CM-2 NOTES
 
-This module has no test of its own. It is drawn by the SCANALYZERS bucket, and the bucket's test checks it.
+The MIDI file has its own test. The face is drawn by the SCANALYZERS bucket, and the bucket's test checks it.
 
 ## Automated test
+
+The MIDI file, in this repo (Node 22.18 or later). The test reads the file back and checks the tracks, the tempo, the time
+of each note and that each note ends:
+
+```sh
+node --test test/midi-file.test.mjs
+```
+
+The face:
 
 Run this command in the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca)):
 
@@ -17,6 +26,7 @@ rack headless and checks that CM-2 shows, with no part out of its module and no 
 
 ## Test by hand
 
-See the steps in the `TEST.md` of Scanalyzers.WBSps.ca.
+See the steps in the `TEST.md` of Scanalyzers.WBSps.ca. Then press EXPORT MIDI while music plays, and open the `.mid` file in
+a DAW: the tracks show the same lines as the screen.
 
 Last test by hand: no record.
