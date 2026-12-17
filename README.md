@@ -3,7 +3,7 @@
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **CM-2 Notes** | UP TO FIVE NOTES OVER A KEYBOARD | [#scanalyzers](https://xtm.wbsps.ca/#scanalyzers) | new module | [web/glide.ts](https://github.com/WardBeckSystems/Scanalyzers.WBSps.ca/blob/main/web/glide.ts) |
+| **CM-2 Notes** | UP TO FIVE NOTES OVER A KEYBOARD | [#scanalyzers](https://xtm.wbsps.ca/#scanalyzers) | new module | [web/glide.ts](https://github.com/WardBeckSystems/CM-1-Scanalyzers.WBSps.ca/blob/main/web/glide.ts) |
 <!-- /made:top -->
 
 **CM-2 NOTES**, a Code Module (software only) of the Ward-Beck XTM's SCANALYZERS bucket, 3 units wide: the sounding notes: up to five voice lines over a keyboard, E1 … E7.
@@ -21,7 +21,7 @@ It listens to what the XTM meters: the sound card, a browser tab or a flow from 
 It works only while it is on the screen.
 
 To reuse it: the drawing is a plain function over a list of analysed windows. The analysis (`ScanEngine`) is in
-[Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/Scanalyzers.WBSps.ca) (`web/engine.ts`), so take that repo with its modules. `web/midi-file.ts` has no page code: it turns any list of windows into a Standard MIDI File.
+[Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/CM-1-Scanalyzers.WBSps.ca) (`web/engine.ts`), so take that repo with its modules. `web/midi-file.ts` has no page code: it turns any list of windows into a Standard MIDI File.
 
 ## Front
 
@@ -128,7 +128,7 @@ The tests and the procedure by hand: [TEST.md](TEST.md).
 |---|---|
 | `module.json` | the card of the module: its board, its steps and its README come from it |
 | `docs/example.ts` | a small example that needs no page |
-| `web/CM-2.ts` | the module's face and its drawing, mounted in [Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/Scanalyzers.WBSps.ca) as `CM-2.WBSps.ca/`; it draws from that bucket's shared engine (`Scanalyzers.WBSps.ca/web/`), which the bucket's view runs once for all its modules |
+| `web/CM-2.ts` | the module's face and its drawing, mounted in [Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/CM-1-Scanalyzers.WBSps.ca) as `CM-2.WBSps.ca/`; it draws from that bucket's shared engine (`Scanalyzers.WBSps.ca/web/`), which the bucket's view runs once for all its modules |
 | `web/midi-file.ts` | the MIDI file of the history (EXPORT MIDI) |
 | `test/midi-file.test.mjs` | the test of the MIDI file |
 
