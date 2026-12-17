@@ -12,7 +12,8 @@
       "meter": "page",
       "io": { "in": "audio", "out": "none" },
       "guide": [
-        "PUSH input key 1 to 4, with music.",
+        "HOLD input key 1 to open the list.",
+        "PICK a source with music.",
         "WATCH each line run over its key.",
         "TURN the wheel to see older sound.",
         "PUSH EXPORT MIDI to save the notes.",
