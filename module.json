@@ -1,0 +1,23 @@
+{
+  "modules": [
+    {
+      "model": "CM-2",
+      "name": "Notes",
+      "does": "UP TO FIVE NOTES OVER A KEYBOARD",
+      "view": "scanalyzers",
+      "archive": null,
+      "from": null,
+      "core": { "repo": "WardBeckSystems/Scanalyzers.WBSps.ca", "path": "web/glide.ts", "crate": null },
+      "engine": null,
+      "meter": "page",
+      "io": { "in": "audio", "out": "none" },
+      "guide": [
+        "SET music to play into the meters.",
+        "WATCH each line run over its key.",
+        "TURN the wheel to see older sound.",
+        "PUSH EXPORT MIDI to save the notes.",
+        "WATCH a new file arrive in your downloads."
+      ]
+    }
+  ]
+}
