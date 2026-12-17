@@ -48,7 +48,7 @@ Hold the model number CM-2 for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#scanalyzers](https://xtm.wbsps.ca/#scanalyzers).
 
-1. SET music to play into the meters.
+1. PUSH input key 1 to 4, with music.
 2. WATCH each line run over its key.
 3. TURN the wheel to see older sound.
 4. PUSH EXPORT MIDI to save the notes.

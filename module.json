@@ -12,7 +12,7 @@
       "meter": "page",
       "io": { "in": "audio", "out": "none" },
       "guide": [
-        "SET music to play into the meters.",
+        "PUSH input key 1 to 4, with music.",
         "WATCH each line run over its key.",
         "TURN the wheel to see older sound.",
         "PUSH EXPORT MIDI to save the notes.",
