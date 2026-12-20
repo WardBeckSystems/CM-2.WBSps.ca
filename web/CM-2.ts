@@ -4,12 +4,12 @@
  *
  * Why: one module, one repo (CM = Code Module, software only). Used by: Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repo is mounted as `CM-2.WBSps.ca/`.
  */
-import type { Win } from '../../web/engine';
+import type { AnalysisWindow } from '../../web/engine';
 import { VOICES, noteName } from '../../web/glide';
 import { Z, LABEL, type G } from '../../web/kit';
 
 /** Draws the voice lines over a keyboard, MIDI 28 (E1) … 100 (E7) across. Why: the history of CM-2. */
-export function drawNotes(g: G, rows: Win[]): void {
+export function drawNotes(g: G, rows: AnalysisWindow[]): void {
   const { ctx, w, h } = g;
   const top = 14, kw = w / (Z.hi - Z.lo);
   const x = (m: number) => (m - Z.lo) * kw;

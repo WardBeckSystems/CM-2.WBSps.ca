@@ -6,7 +6,7 @@ import { notesToMidi } from '../web/midi-file.ts';
 
 const N = NaN;
 /** One window: the time, the voices, the level. */
-const win = (t, voices, rms = 0.1) => ({ t, voices: Float32Array.from([...voices, N, N, N, N, N].slice(0, 5)), rms });
+const win = (time, voices, rms = 0.1) => ({ time, voices: Float32Array.from([...voices, N, N, N, N, N].slice(0, 5)), rms });
 
 /** Reads a MIDI file back: the format, the tempo, and the notes of each track as [channel, note, start s, end s]. */
 function read(b) {
