@@ -79,7 +79,7 @@ It runs in the page of the XTM: no engine in the Audio Tap, so no MXL flow of it
 
 | Export | File | What it is |
 |---|---|---|
-| `drawNotes(g, rows)` | [web/CM-2.ts](web/CM-2.ts) | Draws the voice lines over a keyboard, MIDI 28 (E1) … 100 (E7) across. |
+| `drawNotes(surface, rows)` | [web/CM-2.ts](web/CM-2.ts) | Draws the voice lines over a keyboard, MIDI (Musical Instrument Digital Interface) 28 (E1) … 100 (E7) across. |
 | `const hasNotes` | [web/midi-file.ts](web/midi-file.ts) | True when a note sounds in the history. |
 | `notesToMidi(rows, bpm, all)` | [web/midi-file.ts](web/midi-file.ts) | Gives the MIDI file of `rows` (the oldest first), or null when no note sounds. |
 | `downloadMidi(rows, bpm)` | [web/midi-file.ts](web/midi-file.ts) | Downloads the notes of `rows` as CM-2-NOTES-&lt;date>-&lt;time>.mid. |
@@ -91,12 +91,12 @@ It runs in the page of the XTM: no engine in the Audio Tap, so no MXL flow of it
 The example [docs/example.ts](docs/example.ts):
 
 ```ts
-// A chord held for one second, as a MIDI file. It needs no page.
-import type { Win } from '../../web/engine';
+// A chord held for one second, as a MIDI (Musical Instrument Digital Interface) file. It needs no page.
+import type { AnalysisWindow } from '../../web/engine';
 import { notesToMidi } from '../web/midi-file';
 
 const voices = Float32Array.from([48, 52, 55, NaN, NaN]); // C, E and G; NaN: a voice that is quiet
-const rows = Array.from({ length: 10 }, (_, k) => ({ t: k / 10, voices, rms: 0.1 }) as Win); // ten windows of 0.1 s
+const rows = Array.from({ length: 10 }, (_, windowIndex) => ({ time: windowIndex / 10, voices, rms: 0.1 }) as AnalysisWindow); // ten windows of 0.1 seconds
 const file = notesToMidi(rows, 120); // the bytes of a .mid file, or null when no note sounds
 console.log(file?.length, 'bytes');
 ```
