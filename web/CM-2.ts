@@ -2,7 +2,7 @@
 /**
  * CM-2 NOTES: at most five voice lines over a keyboard.
  *
- * Why: one module, one repository (CM = Code Module, software only). Used by: Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repository is mounted as `CM-2.WBSps.ca/`.
+ * Why: one module, one repository (CM = Code Module, software only). Used by: SUB MODULE - Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repository is mounted as `SUB MODULE - CM-2.WBSps.ca/`.
  */
 import type { AnalysisWindow } from '../../web/engine';
 import { VOICES, noteName } from '../../web/glide';

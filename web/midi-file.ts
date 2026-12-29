@@ -4,7 +4,7 @@
  *
  * Why: user, 2026-12-16: "the CM-2 should be able to export midi files". Track 1 has the tempo, and each voice line that
  * sounds has its own track and channel (1 … 5), so that a DAW (Digital Audio Workstation) shows the same lines as the screen.
- * No DOM (Document Object Model) here, so that test/midi-file.test.mjs runs it in Node. Used by: Scanalyzers.WBSps.ca/web/index.ts.
+ * No DOM (Document Object Model) here, so that test/midi-file.test.mjs runs it in Node. Used by: SUB MODULE - Scanalyzers.WBSps.ca/web/index.ts.
  */
 import type { AnalysisWindow } from '../../web/engine';
 
