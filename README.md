@@ -99,12 +99,7 @@ Hold the model number CM-2 for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#scanalyzers](https://xtm.wbsps.ca/#scanalyzers).
 
-1. HOLD input key 1 to open the list.
-2. PICK a source with music.
-3. WATCH each line run over its key.
-4. TURN the wheel to see older sound.
-5. PUSH EXPORT MIDI to save the notes.
-6. WATCH a new file arrive in your downloads.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 ## Controls
