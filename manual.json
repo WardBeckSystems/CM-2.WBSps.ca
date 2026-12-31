@@ -1,0 +1,73 @@
+{
+  "modules": [
+    {
+      "model": "CM-2",
+      "name": "Notes",
+      "purpose": "The CM-2 writes the notes that sound, up to five at a time. Use it to see a melody, or to take the notes of a recording to a music program. The file format is MIDI (Musical Instrument Digital Interface).",
+      "works": "The page finds the pitches in the metered sound each 0.1 s and joins them into lines, one line for each voice. The window shows these lines over a keyboard from E1 to E7. EXPORT MIDI makes a file from the full history, which is five minutes at most.",
+      "controls": [
+        {
+          "name": "Note screen",
+          "does": "Shows the names of the notes that sound now.",
+          "match": [
+            ".sz-screen"
+          ]
+        },
+        {
+          "name": "EXPORT MIDI",
+          "does": "Saves a MIDI file with one track for each voice. The key works after the first note. The module leaves out notes that are only 0.1 s long.",
+          "match": [
+            "[data-sz-midi]"
+          ]
+        },
+        {
+          "name": "Note window",
+          "does": "Shows the lines of the voices, low notes at the left. The newest sound is at the top. Turn the wheel, or move one finger, to go back up to five minutes. Hold Ctrl and turn the wheel to zoom. A double-click goes back to now. The zoom also makes the keys wider.",
+          "match": [
+            "[data-sz-hist=\"notes\"]"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "save a melody as a MIDI file",
+          "steps": [
+            "Hold the key of INPUT 1 to open the list of inputs.",
+            "Pick the source that you want to see.",
+            "Play the melody one time, alone if possible.",
+            "Push EXPORT MIDI.",
+            "Open the file in your music program."
+          ],
+          "result": "The browser saves a file that starts with CM-2-NOTES. Its tempo is the tempo of the CM-3, or 120 when no tempo is found."
+        },
+        {
+          "title": "check the notes of a singer",
+          "steps": [
+            "Select the microphone of the singer as the input.",
+            "Ask the singer to hold a note.",
+            "Read the Note screen.",
+            "Look at the line in the Note window."
+          ],
+          "result": "A straight line is a steady note. A line that leans is a note that rises or falls."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "EXPORT MIDI does nothing.",
+          "cause": "No note has sounded yet.",
+          "remedy": "Play music and wait until the Note screen shows a note."
+        },
+        {
+          "sign": "The file has more notes than the melody.",
+          "cause": "The history also holds the notes of the band and of earlier sounds.",
+          "remedy": "Play the melody alone, from a source without other instruments."
+        },
+        {
+          "sign": "The screen does not react to a quiet sound.",
+          "cause": "The module takes a sound below about −50 dBFS as silence.",
+          "remedy": "Turn the source up at its fader or its own output."
+        }
+      ]
+    }
+  ]
+}

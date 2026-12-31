@@ -23,6 +23,57 @@ It works only while it is on the screen.
 To reuse it: the drawing is a plain function over a list of analysed windows. The analysis (`ScanEngine`) is in
 [Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/CM-1-Scanalyzers.WBSps.ca) (`web/engine.ts`), so take that repo with its modules. `web/midi-file.ts` has no page code: it turns any list of windows into a Standard MIDI File.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### CM-2 Notes
+
+#### What it is for
+
+The CM-2 writes the notes that sound, up to five at a time. Use it to see a melody, or to take the notes of a recording to a music program. The file format is MIDI (Musical Instrument Digital Interface).
+
+#### How it works
+
+The page finds the pitches in the metered sound each 0.1 s and joins them into lines, one line for each voice. The window shows these lines over a keyboard from E1 to E7. EXPORT MIDI makes a file from the full history, which is five minutes at most.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **Note screen** | Shows the names of the notes that sound now. |
+| 2 | **EXPORT MIDI** | Saves a MIDI file with one track for each voice. The key works after the first note. The module leaves out notes that are only 0.1 s long. |
+| 3 | **Note window** | Shows the lines of the voices, low notes at the left. The newest sound is at the top. Turn the wheel, or move one finger, to go back up to five minutes. Hold Ctrl and turn the wheel to zoom. A double-click goes back to now. The zoom also makes the keys wider. |
+
+#### How to save a melody as a MIDI file
+
+1. Hold the key of INPUT 1 to open the list of inputs.
+2. Pick the source that you want to see.
+3. Play the melody one time, alone if possible.
+4. Push EXPORT MIDI.
+5. Open the file in your music program.
+
+**Result:** The browser saves a file that starts with CM-2-NOTES. Its tempo is the tempo of the CM-3, or 120 when no tempo is found.
+
+#### How to check the notes of a singer
+
+1. Select the microphone of the singer as the input.
+2. Ask the singer to hold a note.
+3. Read the Note screen.
+4. Look at the line in the Note window.
+
+**Result:** A straight line is a steady note. A line that leans is a note that rises or falls.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| EXPORT MIDI does nothing. | No note has sounded yet. | Play music and wait until the Note screen shows a note. |
+| The file has more notes than the melody. | The history also holds the notes of the band and of earlier sounds. | Play the melody alone, from a source without other instruments. |
+| The screen does not react to a quiet sound. | The module takes a sound below about −50 dBFS as silence. | Turn the source up at its fader or its own output. |
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->
